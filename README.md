@@ -8,6 +8,8 @@ It's a small workbench for asking what high-level intelligence does with a very 
 
 No Python, no terminal, no installs beyond the Arduino IDE.
 
+**Try it in your browser:** [samtreesandbushes.github.io/toy-fieldnotes](https://samtreesandbushes.github.io/toy-fieldnotes/) (Simulation needs nothing; USB control needs Chrome or Edge).
+
 ## Files
 
 - `index.html` – the whole app. Open it in **Chrome or Edge** (Firefox cannot use USB).
@@ -55,4 +57,4 @@ Prototype 1. The page's logic has been checked, but USB control, the sketch comp
 
 ## Licence and credits
 
-[MIT](LICENSE) © 2026 Sam Rees. Motor control uses the [Adafruit Motor Shield V2 Library](https://github.com/adafruit/Adafruit_Motor_Shield_V2_Library) by Adafruit Industries; USB control uses the browser's Web Serial API.
+[MIT](LICENSE) © 2026 Sam Rees. The code was written in collaboration with ChatGPT (OpenAI). Motor control uses the [Adafruit Motor Shield V2 Library](https://github.com/adafruit/Adafruit_Motor_Shield_V2_Library) by Adafruit Industries; USB control uses the browser's Web Serial API.
