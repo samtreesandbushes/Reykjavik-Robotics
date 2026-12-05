@@ -9,8 +9,9 @@ The work has three distinct strands:
   time in an academic post at the Iceland University of the Arts, building drawing
   machines from scrap toy robots with students.
 - **Reykjavik Robotics (2026–27).** An independent research project funded through
-  RANNÍS, the Icelandic Centre for Research. It is separate from the Iceland
-  University of the Arts and is not run or administered by it.
+  RANNÍS, the Icelandic Centre for Research, in collaboration with SORPA, the waste
+  management company for the Reykjavík capital area. It is separate from the
+  Iceland University of the Arts and is not run or administered by it.
 - **MSc dissertation.** My dissertation for the MSc in Data Science, Technology and
   Innovation at the University of Edinburgh (following a BA in Interactive Arts)
   will build on this work, focusing on toy robots, LLMs and human feedback.
