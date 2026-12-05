@@ -1,10 +1,19 @@
 # Reykjavik Robotics
 
 Reviving discarded toy robots with salvaged parts, simple electronics and
-self-exploring software. A research project funded by RANNÍS (2026–27), growing
-out of ten years of teaching drawing machines made from scrap toy robots at the
-Iceland University of the Arts. It is also the base for my MSc research on toy
-robots, LLMs and human feedback.
+self-exploring software.
+
+The work has three distinct strands:
+
+- **Origins.** The ideas developed over around ten years of teaching and research
+  time in an academic post at the Iceland University of the Arts, building drawing
+  machines from scrap toy robots with students.
+- **Reykjavik Robotics (2026–27).** An independent research project funded through
+  RANNÍS, the Icelandic Centre for Research. It is separate from the Iceland
+  University of the Arts and is not run or administered by it.
+- **MSc dissertation.** My dissertation for the MSc in Data Science, Technology and
+  Innovation at the University of Edinburgh (following a BA in Interactive Arts)
+  will build on this work, focusing on toy robots, LLMs and human feedback.
 
 ![A salvaged toy robot turning through 360°](media/blue-robot-spin/robot-blue-360.gif)
 
