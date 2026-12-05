@@ -1,25 +1,50 @@
 # Reykjavik Robotics
 
-*Embodied experiments / No. 001*
+Reviving discarded toy robots with salvaged parts, simple electronics and
+self-exploring software. A research project funded by RANNÍS (2026–27), growing
+out of ten years of teaching drawing machines made from scrap toy robots at the
+Iceland University of the Arts. It is also the base for my MSc research on toy
+robots, LLMs and human feedback.
+
+![A salvaged toy robot turning through 360°](media/blue-robot-spin/robot-blue-360.gif)
+
+## In this repository
+
+| | |
+|---|---|
+| [`index.html`](index.html) + [`ToyController/`](ToyController/) | **Toy Fieldnotes**: a web page that lets an LLM drive a scrap toy through an Arduino (see below) |
+| [`media/blue-robot-spin/`](media/blue-robot-spin/) | First turnaround tests: a salvaged toy robot photographed through a full 360° spin, aligned and colour-matched into a loop (GIF, plus an MP4 with music) |
+| [`music/`](music/) | An elevator-muzak generator, synthesised entirely in code and timed to one bar per robot spin |
+| [`tools/photo-turnaround/`](tools/photo-turnaround/) | Scripts that turn hand-turned photos of a robot into a steady, looping GIF |
+
+### Coming next
+
+A clip-on "backpack" controller (Arduino Uno + Adafruit Motor Shield V2 + MPU-6050
+motion sensor) that plugs into a toy's own motors and explores what the robot can
+do by itself, using quality-diversity search (MAP-Elites), LLMs and human feedback.
+
+---
+
+## Toy Fieldnotes: embodied experiments / No. 001
 
 A single web page that lets an LLM drive a scrap toy through an Arduino and an Adafruit Motor Shield V2. The model chooses short, bounded motor pulses; you watch what the toy actually does and type it in; the model decides what to try next. Everything is logged as fieldnotes you can export.
 
-It's a small workbench for asking what high-level intelligence does with a very limited body. It's part of Reykjavik Robotics and my MSc research on toy robots, LLMs and human feedback.
+It's a small workbench for asking what high-level intelligence does with a very limited body.
 
 No Python, no terminal, no installs beyond the Arduino IDE.
 
-**Try it in your browser:** [samtreesandbushes.github.io/toy-fieldnotes](https://samtreesandbushes.github.io/toy-fieldnotes/) (Simulation needs nothing; USB control needs Chrome or Edge).
+**Try it in your browser:** [samtreesandbushes.github.io/reykjavik-robotics](https://samtreesandbushes.github.io/reykjavik-robotics/) (Simulation needs nothing; USB control needs Chrome or Edge).
 
-## Files
+### Files
 
 - `index.html` – the whole app. Open it in **Chrome or Edge** (Firefox cannot use USB).
 - `ToyController/ToyController.ino` – the Arduino sketch, uploaded once.
 
-## Try it with no hardware
+### Try it with no hardware
 
 Double-click `index.html`. Choose Simulation and Scripted demo, then **Take one step**. Nothing is sent anywhere.
 
-## Connect the Arduino (one-time setup)
+### Connect the Arduino (one-time setup)
 
 1. Install the [Arduino IDE](https://www.arduino.cc/en/software).
 2. In the IDE: Tools → Manage Libraries → search **Adafruit Motor Shield V2 Library** → Install (accept the dependencies).
@@ -29,7 +54,7 @@ Double-click `index.html`. Choose Simulation and Scripted demo, then **Take one 
 
 Start with one DC motor on M1 and 100–300 ms pulses. Make sure the motor supply suits the motor and the shield (see [Adafruit's guide to powering motors](https://learn.adafruit.com/adafruit-motor-shield-v2-for-arduino/powering-motors)). Keep the power switch within reach.
 
-## Let an LLM decide
+### Let an LLM decide
 
 Choose **LLM — OpenAI or Claude API**, pick a provider, and paste that provider's API key (changing provider clears the key box). The key stays in the tab's memory and is never saved or exported, so you paste it again each time you open the page. Create a key with a low spending limit. API usage is billed separately from ChatGPT or Claude subscriptions. The page sends the toy profile, task, your observations and the last 40 log entries straight to the provider you chose. Test in Simulation first.
 
@@ -37,24 +62,28 @@ Default models are `gpt-6-luna` (OpenAI) and `claude-haiku-5-5` (Anthropic); you
 
 The model has no camera or sensor. It only knows what you type under **What actually happened?**, so leave "Wait for my observation after each action" ticked.
 
-## Safety
+### Safety
 
 - The firmware releases all motors at startup, after every pulse, on STOP and on bad commands. Maximum PWM 150/255, maximum pulse 1000 ms.
 - STOP releases drive; it is not a brake.
 - Closing the tab, unplugging USB or a browser crash can never extend a pulse beyond 1 second.
 - Export JSON before closing the tab; notes are not saved automatically.
 
-## Troubleshooting
+### Troubleshooting
 
 - No USB option, or Connect greyed out: use Chrome or Edge.
 - Port won't open: close the Arduino Serial Monitor and any other program using the board.
 - `ERROR shield not detected`: check the shield's seating, headers and I²C address.
 - AI error 401/403/429: check the key, model access, billing and limits. "Could not reach the API" means a network problem or a blocked request.
 
-## Status
+### Status
 
 Prototype 1. The page's logic has been checked, but USB control, the sketch compilation and live API calls still need testing with a board and a key.
 
+---
+
 ## Licence and credits
 
-[MIT](LICENSE) © 2026 Sam Rees. The code was written in collaboration with ChatGPT (OpenAI). Motor control uses the [Adafruit Motor Shield V2 Library](https://github.com/adafruit/Adafruit_Motor_Shield_V2_Library) by Adafruit Industries; USB control uses the browser's Web Serial API.
+Code: [MIT](LICENSE) © 2026 Sam Rees. Photos, GIFs and video: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) © 2026 Sam Rees.
+
+The Toy Fieldnotes controller was written in collaboration with ChatGPT (OpenAI). The music generator and photo-turnaround scripts were written in collaboration with Claude (Anthropic). Motor control uses the [Adafruit Motor Shield V2 Library](https://github.com/adafruit/Adafruit_Motor_Shield_V2_Library) by Adafruit Industries; USB control uses the browser's Web Serial API.
