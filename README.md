@@ -22,7 +22,7 @@ The work has three distinct strands:
 
 | | |
 |---|---|
-| [`index.html`](index.html) + [`ToyController/`](ToyController/) | **Toy Fieldnotes**: a web page that lets an LLM drive a scrap toy through an Arduino (see below) |
+| [`index.html`](index.html) + [`ToyController/`](ToyController/) | **Electronic Ethograms**: a web page that lets an LLM drive a scrap toy through an Arduino (see below) |
 | [`media/blue-robot-spin/`](media/blue-robot-spin/) | First turnaround tests: a salvaged toy robot photographed through a full 360° spin, aligned and colour-matched into a loop (GIF, plus an MP4 with music) |
 | [`music/`](music/) | An elevator-muzak generator, synthesised entirely in code and timed to one bar per robot spin |
 | [`tools/photo-turnaround/`](tools/photo-turnaround/) | Scripts that turn hand-turned photos of a robot into a steady, looping GIF |
@@ -35,9 +35,11 @@ do by itself, using quality-diversity search (MAP-Elites), LLMs and human feedba
 
 ---
 
-## Toy Fieldnotes: embodied experiments / No. 001
+## Electronic Ethograms: embodied experiments / No. 001
 
-A single web page that lets an LLM drive a scrap toy through an Arduino and an Adafruit Motor Shield V2. The model chooses short, bounded motor pulses; you watch what the toy actually does and type it in; the model decides what to try next. Everything is logged as fieldnotes you can export.
+***Toys gone wild**, and a careful record of what they get up to.*
+
+A single web page that lets an LLM drive a scrap toy through an Arduino and an Adafruit Motor Shield V2. The model chooses short, bounded motor pulses; you watch what the toy actually does and type it in; the model decides what to try next. Everything is logged as an ethogram, a record of the toy's behaviour, that you can export.
 
 It's a small workbench for asking what high-level intelligence does with a very limited body.
 
@@ -96,4 +98,4 @@ Prototype 1. The page's logic has been checked, but USB control, the sketch comp
 
 Code: [MIT](LICENSE) © 2026 Sam Rees. Photos, GIFs and video: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) © 2026 Sam Rees.
 
-The Toy Fieldnotes controller was written in collaboration with ChatGPT (OpenAI). The music generator and photo-turnaround scripts were written in collaboration with Claude (Anthropic). Motor control uses the [Adafruit Motor Shield V2 Library](https://github.com/adafruit/Adafruit_Motor_Shield_V2_Library) by Adafruit Industries; USB control uses the browser's Web Serial API.
+The Electronic Ethograms controller was written in collaboration with ChatGPT (OpenAI). The music generator and photo-turnaround scripts were written in collaboration with Claude (Anthropic). Motor control uses the [Adafruit Motor Shield V2 Library](https://github.com/adafruit/Adafruit_Motor_Shield_V2_Library) by Adafruit Industries; USB control uses the browser's Web Serial API.
