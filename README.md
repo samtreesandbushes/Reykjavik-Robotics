@@ -33,7 +33,7 @@ It's a small workbench for asking what high-level intelligence does with a very 
 
 No Python, no terminal, no installs beyond the Arduino IDE.
 
-**Try it in your browser:** [samtreesandbushes.github.io/reykjavik-robotics](https://samtreesandbushes.github.io/reykjavik-robotics/) (Simulation needs nothing; USB control needs Chrome or Edge).
+**Try it in your browser:** [samtreesandbushes.github.io/Reykjavik-Robotics](https://samtreesandbushes.github.io/Reykjavik-Robotics/) (Simulation needs nothing; USB control needs Chrome or Edge).
 
 ### Files
 
