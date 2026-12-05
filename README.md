@@ -1,4 +1,4 @@
-# Toy Fieldnotes
+# Reykjavik Robotics
 
 *Embodied experiments / No. 001*
 
