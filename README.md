@@ -16,6 +16,10 @@ The work has three distinct strands:
   Innovation at the University of Edinburgh (following a BA in Interactive Arts)
   will build on this work, focusing on toy robots, LLMs and human feedback.
 
+<img src="origins/elin-edda-drawing-robot-1.jpg" width="48%"> <img src="origins/elin-edda-drawing-robot-3.jpg" width="48%">
+
+*A drawing robot made from a scrap toy by student Elin Edda. More drawing machines and videos made with students are in [`origins/`](origins).*
+
 ![A salvaged toy robot turning through 360°](media/blue-robot-spin/robot-blue-360.gif)
 
 ## In this repository
