@@ -32,12 +32,6 @@ The work has three distinct strands:
 | [`music/`](music/) | An elevator-muzak generator, synthesised entirely in code and timed to one bar per robot spin |
 | [`tools/photo-turnaround/`](tools/photo-turnaround/) | Scripts that turn hand-turned photos of a robot into a steady, looping GIF |
 
-### Coming next
-
-A clip-on "backpack" controller (Arduino Uno + Adafruit Motor Shield V2 + MPU-6050
-motion sensor) that plugs into a toy's own motors and explores what the robot can
-do by itself, using quality-diversity search (MAP-Elites), LLMs and human feedback.
-
 ---
 
 ## Electronic Ethograms: embodied experiments / No. 001
