@@ -16,3 +16,7 @@ GIFs are 320 × 180 at 5 frames per second; stills are single frames from the vi
 | Walker, from above (0:41–0:49) | ![](06-walker-top.gif) | [still](06-walker-top.jpg) |
 
 Video and robots: Sam Rees. Frames and GIFs taken from the video with the help of Claude (Anthropic).
+
+## Softened backdrop versions
+
+The [`softened/`](softened/) folder has the same GIFs and stills with the backdrop blurred to hide the paper seams. They are an experiment: the blur leaves some artefacts around the robots and loses parts of some wires, so the originals above are the main versions.
