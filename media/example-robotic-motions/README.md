@@ -4,7 +4,7 @@ Six scrap toy robots, each running one motion, from the robot motions library.
 
 Full video (49 seconds): [Example Robotic Motions on Vimeo](https://vimeo.com/1134643804)
 
-GIFs are 320 × 180 at 5 frames per second; stills are single frames from the video.
+GIFs are 320 × 180 at 5 frames per second; stills are single frames from the video. The backdrop has been softened (blurred) to hide the paper seams.
 
 | Robot | Motion | Still |
 | --- | --- | --- |
