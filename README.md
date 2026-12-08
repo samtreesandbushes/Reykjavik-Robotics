@@ -5,20 +5,6 @@ self-exploring software.
 
 <img src="media/robot-motions/eyestalk-crawler-flow.gif" width="100%" alt="A scrap toy robot running its motion, shown as the original clip and as optical flow">
 
-The work has three distinct strands:
-
-- **Origins.** The ideas developed over around ten years of teaching and research
-  time in an academic post at the Iceland University of the Arts, building drawing
-  machines from scrap toy robots with students.
-- **Reykjavik Robotics (2026–27).** An independent research project supported by
-  Tækniþróunarsjóður (the Technology Development Fund), administered by RANNÍS,
-  the Icelandic Centre for Research, in collaboration with SORPA, the waste
-  management company for the Reykjavík capital area. It is separate from the
-  Iceland University of the Arts and is not run or administered by it.
-- **MSc dissertation.** My dissertation for the MSc in Data Science, Technology and
-  Innovation at the University of Edinburgh
-  will build on this work, focusing on toy robots, LLMs and human feedback.
-
 <img src="media/robot-motions/robot-motions.gif" width="65%" alt="Scrap toy robots, each running its motion: 48 short clips"> <img src="media/blue-robot-spin/robot-blue-360.gif" width="31%" alt="A salvaged toy robot turning through 360°">
 
 **Early experiments in measuring motion from video (preliminary, still under development).** Eight robots, each shown as the original clip, a chronophotograph and optical flow (colour is direction, brightness is speed; white arrows show the same flow as vectors). Methods, references and limits are in [`media/motion-experiments/`](media/motion-experiments/).
@@ -55,11 +41,21 @@ The work has three distinct strands:
 
 *A drawing robot made from a scrap toy by student Elin Edda. More drawing machines and videos made with students are in [`origins/`](origins).*
 
+## About the project
+
+Reykjavik Robotics (2026–27) is an independent research project supported by
+Tækniþróunarsjóður (the Technology Development Fund), administered by RANNÍS,
+the Icelandic Centre for Research, in collaboration with SORPA. It grew out of
+around ten years of building drawing machines from scrap toy robots with students
+at the Iceland University of the Arts, and is separate from the university. My
+dissertation for the MSc in Data Science, Technology and Innovation at the
+University of Edinburgh will build on it.
+
 ## Licence and credits
 
-Code (the scripts and web pages): [MIT](LICENSE) © 2026 Sam Rees, free to use, change and share for any purpose.
+Code (the scripts and web pages): [MIT](LICENSE) © 2026 Sam.T.Rees, free to use, change and share for any purpose.
 
-Media and results: the photos, GIFs, video, the space-time scene's images and data, and the motion analyses are © 2026 Sam Rees, all rights reserved. They are shown here to document the project; please ask before reusing them.
+Media and results: the photos, GIFs, video, the space-time scene's images and data, and the motion analyses are © 2026 Sam.T.Rees, all rights reserved. They are shown here to document the project; please ask before reusing them.
 
 The drawing robot shown above is by student Elin Edda. Robots and drawing machines made by students, including those in [`origins/`](origins), are their makers' own work and remain theirs.
 
