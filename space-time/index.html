@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robot Space-Time</title>
+<meta name="description" content="Eight scrap toy robots from Reykjavik Robotics in an orbitable 3D space-time scene.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>[hidden]{display:none!important}
+/* VOICE everyday-to-occasion: a lab instrument for looking at motion
+   IDEA a space-time cube in a dark studio: each robot's clip is a slice that rises through time, leaving its tracked paths behind
+   PICTURE the 3D scene itself, full screen, orbitable, with time you can freeze (bullet time)
+   COLOUR near-black studio, white type, plasma ramp for time (purple start, yellow end), the robots' own blue-grey frames
+   TYPE Space Grotesk display + Inter text
+   LAYOUT laptop: scene fills the page, title and controls in a slim top bar, robot chips along the bottom; phone: same, chips scroll sideways */
+:root{color-scheme:dark;--bg:#07080c;--ink:#f2f2f5;--mute:#a3a8b5;--edge:#262a36;--acc:#ffd400;--panel:rgba(12,14,20,.82)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.top{position:fixed;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(var(--panel),rgba(12,14,20,0));z-index:2}
+h1{font:700 22px/1.1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;margin:0;flex:1 1 220px}
+h1 span{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-top:3px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--edge);background:#141722;color:var(--ink);cursor:pointer}
+button:hover{border-color:#4a5066}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.time{display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--mute)}
+.time output{font-variant-numeric:tabular-nums;min-width:4.6em;color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:min(220px,40vw);height:6px;border-radius:3px;background:linear-gradient(90deg,#3b0f70,#b73779,#fc8961,#fcfdbf);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #111;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #111}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(12,14,20,0),var(--panel) 40%);z-index:2}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px}
+.chips button{flex:0 0 auto;scroll-snap-align:start;font-weight:600}
+.chips button b{color:var(--acc);margin-right:6px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.key{display:inline-block;width:70px;height:8px;border-radius:4px;background:linear-gradient(90deg,#3b0f70,#b73779,#fc8961,#fcfdbf);vertical-align:middle;margin:0 6px}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;z-index:1}
+</style>
+</head>
+<body>
+<div id="load">Loading robots…</div>
+<div id="stage"></div>
+<header class="top">
+<h1>Robot space-time<span>Eight robots. Each clip rises through time as a slice, leaving its tracked paths behind. Freeze and orbit for bullet time.</span></h1>
+<div class="ctl">
+<button id="play" class="on" type="button">Pause</button>
+<label class="time" for="t">Time <input id="t" type="range" min="0" max="1" step="0.001" value="0"><output id="tv">0.0 s</output></label>
+<button id="trails" class="on" type="button">Paths</button>
+<button id="slice" class="on" type="button">Video slice</button>
+</div>
+</header>
+<footer class="dock">
+<div class="chips" id="chips"><button type="button" data-i="-1" class="on">All eight</button></div>
+<p class="hint">Drag to orbit, scroll or pinch to zoom, right-drag to pan. Path colour is time: start<span class="key"></span>end. Clips are single camera views, so depth here is time, not the robot's real third dimension. Preliminary. Robots and video: Sam Rees. <a href="https://github.com/samtreesandbushes/Reykjavik-Robotics" style="color:#ffd400">Reykjavik Robotics on GitHub</a>.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07080c);scene.fog=new THREE.Fog(0x07080c,90,220);
+const cam=new THREE.PerspectiveCamera(42,1,0.1,500);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.dampingFactor=0.08;
+const grid=new THREE.GridHelper(160,32,0x2a2f3d,0x161a24);scene.add(grid);
+const FW=16,FH=9,TS=4,GAP=6;// footprint and height per second
+const plasma=t=>{const s=[[59,15,112],[183,55,121],[252,137,97],[252,253,191]];const x=Math.min(.999,Math.max(0,t))*3,i=Math.floor(x),f=x-i,a=s[i],b=s[i+1];return new THREE.Color((a[0]+(b[0]-a[0])*f)/255,(a[1]+(b[1]-a[1])*f)/255,(a[2]+(b[2]-a[2])*f)/255)};
+let robots=[],T=0,playing=true,maxDur=4,focus=-1;
+const lab=(txt)=>{const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');g.font='700 52px Space Grotesk, Inter, sans-serif';g.fillStyle='#ffd400';g.fillText(txt,8,64);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(10,1.9,1);return s};
+fetch('robots.json').then(r=>r.json()).then(data=>{
+  $('load').hidden=true;
+  data.forEach((d,k)=>{
+    const col=k%4,row=Math.floor(k/4);
+    const ox=(col-1.5)*(FW+GAP),oz=(row-.5)*(FH+GAP+6);
+    const grp=new THREE.Group();grp.position.set(ox,0,oz);scene.add(grp);
+    const dur=d.n/d.fps;maxDur=Math.max(maxDur,dur);
+    const tex=new THREE.TextureLoader().load(d.atlas);tex.repeat.set(1/d.cols,1/d.rows);
+    const plane=new THREE.Mesh(new THREE.PlaneGeometry(FW,FH),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,transparent:true,opacity:.92}));
+    plane.rotation.x=-Math.PI/2;grp.add(plane);
+    const base=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(FW,dur*TS,FH)),new THREE.LineBasicMaterial({color:0x2c3242}));
+    base.position.y=dur*TS/2;grp.add(base);
+    const lines=[];
+    d.segs.forEach(s=>{
+      const pos=[],colr=[];
+      s.forEach(([x,y,i])=>{pos.push((x-.5)*FW,(i/d.fps)*TS,(y-.5)*FH);const c=plasma(i/d.fps/dur);colr.push(c.r,c.g,c.b)});
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colr,3));
+      const ln=new THREE.Line(g,new THREE.LineBasicMaterial({vertexColors:true}));ln.userData={times:s.map(p=>p[2]/d.fps)};grp.add(ln);lines.push(ln)});
+    const l=lab(d.name);l.position.set(-FW/2+5,dur*TS+1.6,-FH/2);grp.add(l);
+    robots.push({d,grp,plane,tex,lines,dur,ox,oz});
+    const b=document.createElement('button');b.type='button';b.dataset.i=k;b.innerHTML='<b>'+(k+1)+'</b>';b.append(d.name);$('chips').append(b);
+  });
+  $('t').max=maxDur.toFixed(2);frame(0);home();
+}).catch(()=>{$('load').textContent='Could not load the robot data.'});
+function home(){cam.position.set(0,46,78);ctl.target.set(0,6,0);ctl.update()}
+function fly(i){if(i<0)return home();const r=robots[i];ctl.target.set(r.ox,r.dur*TS*.45,r.oz);cam.position.set(r.ox+18,r.dur*TS+10,r.oz+22);ctl.update()}
+let showTrails=true,showSlice=true;
+function frame(t){
+  robots.forEach(r=>{
+    const lt=t%r.dur,fi=Math.min(r.d.n-1,Math.floor(lt*r.d.fps));
+    r.tex.offset.set((fi%r.d.cols)/r.d.cols,1-(Math.floor(fi/r.d.cols)+1)/r.d.rows);
+    r.plane.position.y=lt*TS+.02;r.plane.visible=showSlice;
+    r.lines.forEach(ln=>{const ts=ln.userData.times;let n=0;while(n<ts.length&&ts[n]<=lt)n++;ln.geometry.setDrawRange(0,n);ln.visible=showTrails});
+  });
+  $('tv').value=t.toFixed(1)+' s';$('t').value=t;
+}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';$('play').classList.toggle('on',playing)};
+$('t').oninput=e=>{playing=false;$('play').textContent='Play';$('play').classList.remove('on');T=+e.target.value;frame(T)};
+$('trails').onclick=e=>{showTrails=!showTrails;e.target.classList.toggle('on',showTrails);frame(T)};
+$('slice').onclick=e=>{showSlice=!showSlice;e.target.classList.toggle('on',showSlice);frame(T)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('chips').children].forEach(x=>x.classList.toggle('on',x===b));focus=+b.dataset.i;fly(focus)};
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();$('play').click()}});
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+let last=performance.now();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){playing=false;$('play').textContent='Play';$('play').classList.remove('on')}
+renderer.setAnimationLoop(now=>{const dt=(now-last)/1000;last=now;if(playing&&robots.length){T=(T+dt*0.5)%maxDur;frame(T)}ctl.update();renderer.render(scene,cam)});
+}
+</script>
+
+</body>
+</html>
