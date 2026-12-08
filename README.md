@@ -21,7 +21,7 @@ The work has three distinct strands:
 
 <img src="media/robot-motions/robot-motions.gif" width="65%" alt="Scrap toy robots, each running its motion: 48 short clips"> <img src="media/blue-robot-spin/robot-blue-360.gif" width="31%" alt="A salvaged toy robot turning through 360°">
 
-**Early experiments in measuring motion from video (preliminary, still under development).** Eight robots, each shown as the original clip, a chronophotograph and optical flow (colour is direction, brightness is speed). Methods, references and limits are in [`media/motion-experiments/`](media/motion-experiments/).
+**Early experiments in measuring motion from video (preliminary, still under development).** Eight robots, each shown as the original clip, a chronophotograph and optical flow (colour is direction, brightness is speed; white arrows show the same flow as vectors). Methods, references and limits are in [`media/motion-experiments/`](media/motion-experiments/).
 
 <img src="media/motion-experiments/original-chrono-flow.gif" width="100%" alt="Eight robots, each as original clip, chronophotograph and optical flow">
 
