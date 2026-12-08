@@ -1,6 +1,6 @@
 # Motion experiments
 
-Early experiments in measuring the robots' motions from video, made on eight short clips (one per robot). They show methods being tried out, not findings: the clips are 10 fps GIFs filmed without a fixed set-up, so the measurements still need a controlled reshoot.
+Early experiments in measuring the robots' motions from video, made on eight short clips (one per robot). This work is preliminary and still under development. It shows methods being tried out, not findings: the clips are 10 fps GIFs filmed without a fixed set-up, so the measurements still need a controlled reshoot.
 
 ![Eight robots: original, chronophotograph and optical flow](original-chrono-flow.gif)
 
@@ -18,6 +18,18 @@ Dense optical flow estimates, for every pixel, how far and in which direction it
 
 Each clip collapsed into one still, with the moving parts from every frame layered over the background and older moments fainter. This follows the chronophotography of Étienne-Jules Marey in the 1880s.
 
+## Virtual pen
+
+![Virtual pen paths on black](virtual-pen.jpg)
+
+A preview of what each robot might draw. Corner points on the moving parts are picked out (Shi and Tomasi, 1994) and followed frame by frame with Lucas–Kanade tracking (Lucas and Kanade, 1981), both in OpenCV, and their paths are drawn on black. Yellow, pink, cyan and green are the four points that travelled furthest; grey is the rest. At 10 fps many fast parts lose tracking, so lines are short or broken; the aim is to compare traces like these with the marks each robot draws with a real pen.
+
+## Motion signatures
+
+![Motion signature cards](motion-signatures.png)
+
+The optical flow summed into a few numbers per robot: where it moves (heat map), how much over time, in which directions (rose), and four values (energy, spread, how much the motion lies along one line, and how much it turns). These are candidate behaviour descriptors, the kind of axes a quality-diversity algorithm such as MAP-Elites (Mouret and Clune, 2015) uses to map distinct behaviours. They are the least reliable part so far: they also pick up wires, shadows and camera set-up.
+
 ## Limits
 
 The measurements pick up anything that changes on screen, including loose wires, shadows and motion blur, and they depend on camera distance and frame rate. The next step is a controlled reshoot: fixed camera, full frame rate, repeated takes, and comparing the camera measurements against the marks each robot draws with a pen.
@@ -27,5 +39,8 @@ The measurements pick up anything that changes on screen, including loose wires,
 - Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. *Scandinavian Conference on Image Analysis (SCIA)*.
 - Baker, S., Scharstein, D., Lewis, J. P., Roth, S., Black, M. J. and Szeliski, R. (2011). A database and evaluation methodology for optical flow. *International Journal of Computer Vision* 92.
 - Marey, É.-J. (1880s). Chronophotographic motion studies.
+- Lucas, B. D. and Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. *IJCAI*.
+- Shi, J. and Tomasi, C. (1994). Good features to track. *CVPR*.
+- Mouret, J.-B. and Clune, J. (2015). Illuminating search spaces by mapping elites. arXiv:1504.04909.
 
 Video and robots: Sam Rees. Analysis made with the help of Claude (Anthropic).

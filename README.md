@@ -21,15 +21,23 @@ The work has three distinct strands:
 
 <img src="media/robot-motions/robot-motions.gif" width="65%" alt="Scrap toy robots, each running its motion: 48 short clips"> <img src="media/blue-robot-spin/robot-blue-360.gif" width="31%" alt="A salvaged toy robot turning through 360°">
 
-**Early experiments in measuring motion from video.** Eight robots, each shown as the original clip, a chronophotograph and optical flow (colour is direction, brightness is speed). Methods, references and limits are in [`media/motion-experiments/`](media/motion-experiments/).
+**Early experiments in measuring motion from video (preliminary, still under development).** Eight robots, each shown as the original clip, a chronophotograph and optical flow (colour is direction, brightness is speed). Methods, references and limits are in [`media/motion-experiments/`](media/motion-experiments/).
 
 <img src="media/motion-experiments/original-chrono-flow.gif" width="100%" alt="Eight robots, each as original clip, chronophotograph and optical flow">
+
+*Virtual pen:* points on the moving parts tracked frame by frame, drawn as the paths a pen might take.
+
+<img src="media/motion-experiments/virtual-pen.jpg" width="100%" alt="Tracked paths of moving parts for eight robots, drawn on black">
+
+*Motion signatures:* the optical flow summed into a few candidate behaviour descriptors per robot.
+
+<img src="media/motion-experiments/motion-signatures.png" width="100%" alt="Motion signature cards for eight robots">
 
 ## In this repository
 
 | | |
 |---|---|
-| [`media/motion-experiments/`](media/motion-experiments/) | Early experiments in measuring motion from video: optical flow and chronophotographs, with methods and references |
+| [`media/motion-experiments/`](media/motion-experiments/) | Early experiments in measuring motion from video (preliminary): optical flow, chronophotographs, virtual pen and motion signatures, with methods and references |
 | [`media/robot-motions/`](media/robot-motions/) | A contact sheet of 48 short clips of scrap toy robots, each running its motion, and a larger clip of one of them |
 | [`media/blue-robot-spin/`](media/blue-robot-spin/) | First turnaround tests: a salvaged toy robot photographed through a full 360° spin, aligned and colour-matched into a loop (GIF, plus an MP4 with music) |
 | [`media/example-robotic-motions/`](media/example-robotic-motions/) | Six scrap toy robots, each running one motion: GIFs and stills from the [Example Robotic Motions](https://vimeo.com/1134643804) video |
