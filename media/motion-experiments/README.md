@@ -18,6 +18,12 @@ Dense optical flow estimates, for every pixel, how far and in which direction it
 
 Each clip collapsed into one still, with the moving parts from every frame layered over the background and older moments fainter. This follows the chronophotography of [Étienne-Jules Marey](https://en.wikipedia.org/wiki/%C3%89tienne-Jules_Marey) in the 1880s.
 
+## Space-time scene
+
+![Eight robot clips in a 3D space-time scene](space-time.gif)
+
+The clips placed in a 3D scene, one box per robot. Each clip is a slice that rises through its box as the clip plays, and the points tracked for the virtual pen are drawn below it as lines, coloured by time (purple at the start, yellow at the end). This is a space-time cube, a standard way of showing movement over time: a robot that stays still leaves straight vertical lines, and one that moves leaves lines that wander. The height is time, not the robots' real third dimension, since each clip is a single camera view. Made with [three.js](https://threejs.org/).
+
 ## Virtual pen
 
 ![Virtual pen paths on black](virtual-pen.jpg)

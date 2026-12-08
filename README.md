@@ -25,6 +25,10 @@ The work has three distinct strands:
 
 <img src="media/motion-experiments/original-chrono-flow.gif" width="100%" alt="Eight robots, each as original clip, chronophotograph and optical flow">
 
+*Space-time:* the same clips in a 3D scene. Each clip rises as a slice through time and leaves its tracked paths behind (purple at the start, yellow at the end). The height is time, not the robots' real third dimension.
+
+<img src="media/motion-experiments/space-time.gif" width="100%" alt="Eight robot clips in a 3D scene, each rising as a slice through time and leaving coloured tracked paths below it">
+
 *Virtual pen:* points on the moving parts tracked frame by frame and drawn as lines, a flat, camera's-eye trace of each robot's movement. It relates to drawing, but what a robot actually draws depends on where and how a pen is attached.
 
 <img src="media/motion-experiments/virtual-pen.jpg" width="100%" alt="Tracked paths of moving parts for eight robots, drawn on black">
@@ -37,7 +41,7 @@ The work has three distinct strands:
 
 | | |
 |---|---|
-| [`media/motion-experiments/`](media/motion-experiments/) | Early experiments in measuring motion from video (preliminary): optical flow, chronophotographs, virtual pen and motion signatures, with methods and references |
+| [`media/motion-experiments/`](media/motion-experiments/) | Early experiments in measuring motion from video (preliminary): optical flow, chronophotographs, a space-time scene, virtual pen and motion signatures, with methods and references |
 | [`media/robot-motions/`](media/robot-motions/) | A contact sheet of 48 short clips of scrap toy robots, each running its motion, and a larger clip of one of them |
 | [`media/blue-robot-spin/`](media/blue-robot-spin/) | First turnaround tests: a salvaged toy robot photographed through a full 360° spin, aligned and colour-matched into a loop (GIF, plus an MP4 with music) |
 | [`media/example-robotic-motions/`](media/example-robotic-motions/) | Six scrap toy robots, each running one motion: GIFs and stills from the [Example Robotic Motions](https://vimeo.com/1134643804) video |
