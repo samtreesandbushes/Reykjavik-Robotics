@@ -57,7 +57,7 @@ The work has three distinct strands:
 
 ## Licence and credits
 
-Code: [MIT](LICENSE) © 2026 Sam Rees. Photos, GIFs and video: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) © 2026 Sam Rees.
+Code: [MIT](LICENSE) © 2026 Sam Rees. Photos, GIFs, video and the space-time scene's images: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) © 2026 Sam Rees. You may share and adapt them with credit, but not for commercial purposes.
 
 The drawing robot shown above is by student Elin Edda.
 
