@@ -8,27 +8,27 @@ Early experiments in measuring the robots' motions from video, made on eight sho
 
 ![Optical flow on eight robots](optical-flow.gif)
 
-Dense optical flow estimates, for every pixel, how far and in which direction it moved since the previous frame. The method is Farnebäck's algorithm (Farnebäck, 2003), as implemented in OpenCV.
+Dense optical flow estimates, for every pixel, how far and in which direction it moved since the previous frame. The method is Farnebäck's algorithm ([Farnebäck, 2003](https://doi.org/10.1007/3-540-45103-X_50)), as implemented in OpenCV.
 
-**Colours:** colour is the direction of movement and brightness is speed. Dark is still, bright is fast. Roughly, red is rightward, yellow-green is up, cyan and blue are left, and purple is down. This is the standard colour coding for optical flow, from the Middlebury benchmark (Baker et al., 2011). The white arrows show the same flow as vectors.
+**Colours:** colour is the direction of movement and brightness is speed. Dark is still, bright is fast. Roughly, red is rightward, yellow-green is up, cyan and blue are left, and purple is down. This is the standard colour coding for optical flow, from the [Middlebury benchmark](https://vision.middlebury.edu/flow/) ([Baker et al., 2011](https://doi.org/10.1007/s11263-010-0390-2)). The white arrows show the same flow as vectors.
 
 ## Chronophotographs
 
 ![Chronophotographs of eight robots](chronophotographs.jpg)
 
-Each clip collapsed into one still, with the moving parts from every frame layered over the background and older moments fainter. This follows the chronophotography of Étienne-Jules Marey in the 1880s.
+Each clip collapsed into one still, with the moving parts from every frame layered over the background and older moments fainter. This follows the chronophotography of [Étienne-Jules Marey](https://en.wikipedia.org/wiki/%C3%89tienne-Jules_Marey) in the 1880s.
 
 ## Virtual pen
 
 ![Virtual pen paths on black](virtual-pen.jpg)
 
-A flat, camera's-eye trace of each robot's three-dimensional movement. It relates to drawing, but is not a prediction of a drawing: what a robot actually draws depends on where and how a pen is attached. Corner points on the moving parts are picked out (Shi and Tomasi, 1994) and followed frame by frame with Lucas–Kanade tracking (Lucas and Kanade, 1981), both in OpenCV, and their paths are drawn on black. Yellow, pink, cyan and green are the four points that travelled furthest; grey is the rest. At 10 fps many fast parts lose tracking, so lines are short or broken; the aim is to compare traces like these with the marks each robot draws with a real pen.
+A flat, camera's-eye trace of each robot's three-dimensional movement. It relates to drawing, but is not a prediction of a drawing: what a robot actually draws depends on where and how a pen is attached. Corner points on the moving parts are picked out ([Shi and Tomasi, 1994](https://doi.org/10.1109/CVPR.1994.323794)) and followed frame by frame with Lucas–Kanade tracking ([Lucas and Kanade, 1981](https://www.ijcai.org/Proceedings/81-2/Papers/017.pdf)), both in OpenCV, and their paths are drawn on black. Yellow, pink, cyan and green are the four points that travelled furthest; grey is the rest. At 10 fps many fast parts lose tracking, so lines are short or broken; the aim is to compare traces like these with the marks each robot draws with a real pen.
 
 ## Motion signatures
 
 ![Motion signature cards](motion-signatures.png)
 
-The optical flow summed into a few numbers per robot: where it moves (heat map), how much over time, in which directions (rose), and four values (energy, spread, how much the motion lies along one line, and how much it turns). These are candidate behaviour descriptors, the kind of axes a quality-diversity algorithm such as MAP-Elites (Mouret and Clune, 2015) uses to map distinct behaviours. They are the least reliable part so far: they also pick up wires, shadows and camera set-up.
+The optical flow summed into a few numbers per robot: where it moves (heat map), how much over time, in which directions (rose), and four values (energy, spread, how much the motion lies along one line, and how much it turns). These are candidate behaviour descriptors, the kind of axes a quality-diversity algorithm such as [MAP-Elites](https://arxiv.org/abs/1504.04909) ([Mouret and Clune, 2015](https://arxiv.org/abs/1504.04909)) uses to map distinct behaviours. They are the least reliable part so far: they also pick up wires, shadows and camera set-up.
 
 ## Limits
 
