@@ -3,7 +3,7 @@
 Reviving discarded toy robots with salvaged parts, simple electronics and
 self-exploring software.
 
-<img src="media/robot-motions/eyestalk-crawler.gif" width="100%" alt="A scrap toy robot with an eyestalk head, crawling on its screw legs">
+<img src="media/robot-motions/eyestalk-crawler.gif" width="100%" alt="A scrap toy robot running its motion">
 
 The work has three distinct strands:
 
@@ -29,7 +29,7 @@ The work has three distinct strands:
 
 | | |
 |---|---|
-| [`media/robot-motions/`](media/robot-motions/) | A contact sheet of 48 short clips of scrap toy robots, each running its motion, and one robot crawling on its own |
+| [`media/robot-motions/`](media/robot-motions/) | A contact sheet of 48 short clips of scrap toy robots, each running its motion, and a larger clip of one of them |
 | [`media/blue-robot-spin/`](media/blue-robot-spin/) | First turnaround tests: a salvaged toy robot photographed through a full 360° spin, aligned and colour-matched into a loop (GIF, plus an MP4 with music) |
 | [`media/example-robotic-motions/`](media/example-robotic-motions/) | Six scrap toy robots, each running one motion: GIFs and stills from the [Example Robotic Motions](https://vimeo.com/1134643804) video |
 | [`music/`](music/) | An elevator-muzak generator, synthesised entirely in code and timed to one bar per robot spin |
