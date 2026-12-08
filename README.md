@@ -25,10 +25,17 @@ The work has three distinct strands:
 
 <img src="media/robot-motions/robot-motions.gif" width="65%" alt="Scrap toy robots, each running its motion: 48 short clips"> <img src="media/blue-robot-spin/robot-blue-360.gif" width="31%" alt="A salvaged toy robot turning through 360°">
 
+**Early experiments in measuring motion from video.** Optical flow (colour is direction, brightness is speed) and chronophotographs of eight robots. Methods, references and limits are in [`media/motion-experiments/`](media/motion-experiments/).
+
+<img src="media/motion-experiments/optical-flow.gif" width="100%" alt="Optical flow on eight robots">
+
+<img src="media/motion-experiments/chronophotographs.jpg" width="100%" alt="Chronophotographs of eight robots">
+
 ## In this repository
 
 | | |
 |---|---|
+| [`media/motion-experiments/`](media/motion-experiments/) | Early experiments in measuring motion from video: optical flow and chronophotographs, with methods and references |
 | [`media/robot-motions/`](media/robot-motions/) | A contact sheet of 48 short clips of scrap toy robots, each running its motion, and a larger clip of one of them |
 | [`media/blue-robot-spin/`](media/blue-robot-spin/) | First turnaround tests: a salvaged toy robot photographed through a full 360° spin, aligned and colour-matched into a loop (GIF, plus an MP4 with music) |
 | [`media/example-robotic-motions/`](media/example-robotic-motions/) | Six scrap toy robots, each running one motion: GIFs and stills from the [Example Robotic Motions](https://vimeo.com/1134643804) video |
