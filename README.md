@@ -16,7 +16,7 @@ The work has three distinct strands:
   management company for the Reykjavík capital area. It is separate from the
   Iceland University of the Arts and is not run or administered by it.
 - **MSc dissertation.** My dissertation for the MSc in Data Science, Technology and
-  Innovation at the University of Edinburgh (following a BA in Interactive Arts)
+  Innovation at the University of Edinburgh
   will build on this work, focusing on toy robots, LLMs and human feedback.
 
 <img src="media/robot-motions/robot-motions.gif" width="65%" alt="Scrap toy robots, each running its motion: 48 short clips"> <img src="media/blue-robot-spin/robot-blue-360.gif" width="31%" alt="A salvaged toy robot turning through 360°">
