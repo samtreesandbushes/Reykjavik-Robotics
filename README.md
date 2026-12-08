@@ -61,6 +61,6 @@ Code (the scripts and web pages): [MIT](LICENSE) © 2026 Sam Rees, free to use, 
 
 Media and results: the photos, GIFs, video, the space-time scene's images and data, and the motion analyses are © 2026 Sam Rees, all rights reserved. They are shown here to document the project; please ask before reusing them.
 
-The drawing robot shown above is by student Elin Edda.
+The drawing robot shown above is by student Elin Edda. Robots and drawing machines made by students, including those in [`origins/`](origins), are their makers' own work and remain theirs.
 
 The music generator and photo-turnaround scripts were written in collaboration with Claude (Anthropic).
