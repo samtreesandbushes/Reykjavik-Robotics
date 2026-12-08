@@ -2,6 +2,8 @@
 
 Early experiments in measuring the robots' motions from video, made on eight short clips (one per robot). They show methods being tried out, not findings: the clips are 10 fps GIFs filmed without a fixed set-up, so the measurements still need a controlled reshoot.
 
+![Eight robots: original, chronophotograph and optical flow](original-chrono-flow.gif)
+
 ## Optical flow
 
 ![Optical flow on eight robots](optical-flow.gif)
