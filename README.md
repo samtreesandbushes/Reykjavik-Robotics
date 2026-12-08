@@ -57,7 +57,9 @@ The work has three distinct strands:
 
 ## Licence and credits
 
-Code: [PolyForm Noncommercial 1.0.0](LICENSE) © 2026 Sam Rees: free to use, study and adapt for research, teaching, personal projects and other noncommercial purposes; ask about commercial use. Photos, GIFs, video and the space-time scene's images: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) © 2026 Sam Rees. You may share and adapt them with credit, but not for commercial purposes.
+Code (the scripts and web pages): [MIT](LICENSE) © 2026 Sam Rees, free to use, change and share for any purpose.
+
+Media and results: the photos, GIFs, video, the space-time scene's images and data, and the motion analyses are © 2026 Sam Rees, all rights reserved. They are shown here to document the project; please ask before reusing them.
 
 The drawing robot shown above is by student Elin Edda.
 
