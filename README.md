@@ -25,7 +25,7 @@ The work has three distinct strands:
 
 <img src="media/motion-experiments/original-chrono-flow.gif" width="100%" alt="Eight robots, each as original clip, chronophotograph and optical flow">
 
-*Virtual pen:* points on the moving parts tracked frame by frame, drawn as the paths a pen might take.
+*Virtual pen:* points on the moving parts tracked frame by frame and drawn as lines, a flat, camera's-eye trace of each robot's movement. It relates to drawing, but what a robot actually draws depends on where and how a pen is attached.
 
 <img src="media/motion-experiments/virtual-pen.jpg" width="100%" alt="Tracked paths of moving parts for eight robots, drawn on black">
 

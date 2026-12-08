@@ -22,7 +22,7 @@ Each clip collapsed into one still, with the moving parts from every frame layer
 
 ![Virtual pen paths on black](virtual-pen.jpg)
 
-A preview of what each robot might draw. Corner points on the moving parts are picked out (Shi and Tomasi, 1994) and followed frame by frame with Lucas–Kanade tracking (Lucas and Kanade, 1981), both in OpenCV, and their paths are drawn on black. Yellow, pink, cyan and green are the four points that travelled furthest; grey is the rest. At 10 fps many fast parts lose tracking, so lines are short or broken; the aim is to compare traces like these with the marks each robot draws with a real pen.
+A flat, camera's-eye trace of each robot's three-dimensional movement. It relates to drawing, but is not a prediction of a drawing: what a robot actually draws depends on where and how a pen is attached. Corner points on the moving parts are picked out (Shi and Tomasi, 1994) and followed frame by frame with Lucas–Kanade tracking (Lucas and Kanade, 1981), both in OpenCV, and their paths are drawn on black. Yellow, pink, cyan and green are the four points that travelled furthest; grey is the rest. At 10 fps many fast parts lose tracking, so lines are short or broken; the aim is to compare traces like these with the marks each robot draws with a real pen.
 
 ## Motion signatures
 
