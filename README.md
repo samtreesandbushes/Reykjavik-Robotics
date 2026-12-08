@@ -46,4 +46,6 @@ The work has three distinct strands:
 
 Code: [MIT](LICENSE) © 2026 Sam Rees. Photos, GIFs and video: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) © 2026 Sam Rees.
 
+The drawing robot shown above is by student Elin Edda.
+
 The music generator and photo-turnaround scripts were written in collaboration with Claude (Anthropic).
