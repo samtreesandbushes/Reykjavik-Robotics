@@ -3,7 +3,7 @@
 Reviving discarded toy robots with salvaged parts, simple electronics and
 self-exploring software.
 
-<img src="media/robot-motions/eyestalk-crawler-three-ways.gif" width="100%" alt="A scrap toy robot running its motion, shown as the original clip, a chronophotograph and optical flow">
+<img src="media/robot-motions/eyestalk-crawler-flow.gif" width="100%" alt="A scrap toy robot running its motion, shown as the original clip and as optical flow">
 
 The work has three distinct strands:
 
