@@ -41,15 +41,10 @@ self-exploring software.
 
 *A drawing robot made from a scrap toy by student Elin Edda. More drawing machines and videos made with students are in [`origins/`](origins).*
 
-## About the project
+## Support
 
-Reykjavik Robotics (2026–27) is an independent research project supported by
-Tækniþróunarsjóður (the Technology Development Fund), administered by RANNÍS,
-the Icelandic Centre for Research, in collaboration with SORPA. It grew out of
-around ten years of building drawing machines from scrap toy robots with students
-at the Iceland University of the Arts, and is separate from the university. My
-dissertation for the MSc in Data Science, Technology and Innovation at the
-University of Edinburgh will build on it.
+Supported by Tækniþróunarsjóður (the Technology Development Fund), administered by
+RANNÍS, the Icelandic Centre for Research, in collaboration with SORPA.
 
 ## Licence and credits
 
