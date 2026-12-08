@@ -36,11 +36,11 @@ The measurements pick up anything that changes on screen, including loose wires,
 
 ## References
 
-- Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. *Scandinavian Conference on Image Analysis (SCIA)*.
-- Baker, S., Scharstein, D., Lewis, J. P., Roth, S., Black, M. J. and Szeliski, R. (2011). A database and evaluation methodology for optical flow. *International Journal of Computer Vision* 92.
-- Marey, É.-J. (1880s). Chronophotographic motion studies.
-- Lucas, B. D. and Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. *IJCAI*.
-- Shi, J. and Tomasi, C. (1994). Good features to track. *CVPR*.
-- Mouret, J.-B. and Clune, J. (2015). Illuminating search spaces by mapping elites. arXiv:1504.04909.
+- Farnebäck, G. (2003). [Two-frame motion estimation based on polynomial expansion](https://doi.org/10.1007/3-540-45103-X_50). *Scandinavian Conference on Image Analysis (SCIA)*.
+- Baker, S., Scharstein, D., Lewis, J. P., Roth, S., Black, M. J. and Szeliski, R. (2011). [A database and evaluation methodology for optical flow](https://doi.org/10.1007/s11263-010-0390-2). *International Journal of Computer Vision* 92.
+- Marey, É.-J. (1880s). Chronophotographic motion studies. [Background on chronophotography](https://en.wikipedia.org/wiki/Chronophotography).
+- Lucas, B. D. and Kanade, T. (1981). [An iterative image registration technique with an application to stereo vision](https://www.ijcai.org/Proceedings/81-2/Papers/017.pdf). *IJCAI*.
+- Shi, J. and Tomasi, C. (1994). [Good features to track](https://doi.org/10.1109/CVPR.1994.323794). *CVPR*.
+- Mouret, J.-B. and Clune, J. (2015). [Illuminating search spaces by mapping elites](https://arxiv.org/abs/1504.04909). arXiv:1504.04909.
 
 Video and robots: Sam Rees. Analysis made with the help of Claude (Anthropic).
