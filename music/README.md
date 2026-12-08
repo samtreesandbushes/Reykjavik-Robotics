@@ -14,4 +14,4 @@ python3 muzak.py out.wav
 - The loop is seamless: the reverb tail is wrapped back onto the start.
 - Requires numpy and scipy.
 
-Written with Claude (Anthropic). Code under the MIT licence; generated audio is free to use.
+Written with Claude (Anthropic). Code under the PolyForm Noncommercial 1.0.0 licence (see [`LICENSE`](../LICENSE)); generated audio is free to use.
