@@ -35,14 +35,6 @@ The work has three distinct strands:
 
 ---
 
-## Electronic Ethograms
-
-***Toys gone wild**, and a careful record of what they get up to.*
-
-In development, and not public yet.
-
----
-
 ## Licence and credits
 
 Code: [MIT](LICENSE) © 2026 Sam Rees. Photos, GIFs and video: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) © 2026 Sam Rees.
