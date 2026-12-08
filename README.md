@@ -19,10 +19,6 @@ The work has three distinct strands:
   Innovation at the University of Edinburgh (following a BA in Interactive Arts)
   will build on this work, focusing on toy robots, LLMs and human feedback.
 
-<img src="origins/elin-edda-drawing-robot-1.jpg" width="48%"> <img src="origins/elin-edda-drawing-robot-3.jpg" width="48%">
-
-*A drawing robot made from a scrap toy by student Elin Edda. More drawing machines and videos made with students are in [`origins/`](origins).*
-
 <img src="media/robot-motions/robot-motions.gif" width="65%" alt="Scrap toy robots, each running its motion: 48 short clips"> <img src="media/blue-robot-spin/robot-blue-360.gif" width="31%" alt="A salvaged toy robot turning through 360°">
 
 **Early experiments in measuring motion from video.** Eight robots, each shown as the original clip, a chronophotograph and optical flow (colour is direction, brightness is speed). Methods, references and limits are in [`media/motion-experiments/`](media/motion-experiments/).
@@ -41,6 +37,10 @@ The work has three distinct strands:
 | [`tools/photo-turnaround/`](tools/photo-turnaround/) | Scripts that turn hand-turned photos of a robot into a steady, looping GIF |
 
 ---
+
+<img src="origins/elin-edda-drawing-robot-1.jpg" width="48%"> <img src="origins/elin-edda-drawing-robot-3.jpg" width="48%">
+
+*A drawing robot made from a scrap toy by student Elin Edda. More drawing machines and videos made with students are in [`origins/`](origins).*
 
 ## Licence and credits
 
