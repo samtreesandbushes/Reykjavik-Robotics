@@ -21,7 +21,7 @@ The work has three distinct strands:
 
 *A drawing robot made from a scrap toy by student Elin Edda. More drawing machines and videos made with students are in [`origins/`](origins).*
 
-![Scrap toy robots, each running its motion: 48 short clips](media/robot-motions/robot-motions.gif)
+<img src="media/robot-motions/robot-motions.gif" width="65%" alt="Scrap toy robots, each running its motion: 48 short clips"> <img src="media/blue-robot-spin/robot-blue-360.gif" width="31%" alt="A salvaged toy robot turning through 360°">
 
 ## In this repository
 
