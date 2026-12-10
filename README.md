@@ -41,6 +41,10 @@ self-exploring software.
 
 *A drawing robot made from a scrap toy by student Elin Edda. More drawing machines and videos made with students are in [`origins/`](origins).*
 
+## More on request
+
+This repository shows a selection of the project. Most of the research and development work is kept in a private repository. Access and further details are available on request.
+
 ## Support
 
 Supported by Tækniþróunarsjóður (the Technology Development Fund), administered by
