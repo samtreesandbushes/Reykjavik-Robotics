@@ -32,8 +32,17 @@ self-exploring software.
 | [`media/robot-motions/`](media/robot-motions/) | A contact sheet of 48 short clips of scrap toy robots, each running its motion, and a larger clip of one of them |
 | [`media/blue-robot-spin/`](media/blue-robot-spin/) | First turnaround tests: a salvaged toy robot photographed through a full 360° spin, aligned and colour-matched into a loop (GIF, plus an MP4 with music) |
 | [`media/example-robotic-motions/`](media/example-robotic-motions/) | Six scrap toy robots, each running one motion: GIFs and stills from the [Example Robotic Motions](https://vimeo.com/1134643804) video |
+| [`line-breaks/`](line-breaks/) | Line Breaks, a drawing-machine workshop at Aalto University (October 2026): robot loops, drawings and machines, [live on GitHub Pages](https://samtreesandbushes.github.io/Reykjavik-Robotics/line-breaks/) |
 | [`music/`](music/) | An elevator-muzak generator, synthesised entirely in code and timed to one bar per robot spin |
 | [`tools/photo-turnaround/`](tools/photo-turnaround/) | Scripts that turn hand-turned photos of a robot into a steady, looping GIF |
+
+---
+
+## Line Breaks: Dancing Robots, Drawing Machines
+
+<a href="https://samtreesandbushes.github.io/Reykjavik-Robotics/line-breaks/"><img src="line-breaks/wall.gif" width="60%" alt="Nine drawing machines made from toy robots, all running at once"></a>
+
+A workshop at Aalto University, Finland, 12 to 16 October 2026, taught by Samuel Rees and Tarja Nieminen with workshop master Janne Ojala. Twelve students turned thrift-store toy robots into drawing machines. [See them all running](https://samtreesandbushes.github.io/Reykjavik-Robotics/line-breaks/): hover over a robot to set it going, or run them all at once. Files are in [`line-breaks/`](line-breaks/).
 
 ---
 

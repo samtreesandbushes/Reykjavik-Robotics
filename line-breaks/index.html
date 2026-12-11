@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Line Breaks</title>
+<meta name="claude:search" content="A page of drawing machines made from thrift-store toy robots at a five-day workshop at Aalto University. Visitors hover over or tap short looping clips to set each robot running, or run them all at once, and browse photos of the drawings and the robots. Bold yellow Swiss-style layout with black sans-serif type, like a printed workshop poster or gallery wall.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion, playful but clean: a workshop showcase
+   IDEA a pinned-up wall of robot loops, like the workshop's own paper-covered tables
+   PICTURE the hero clip of a robot drawing on a big sheet, then a grid of loops that wake on hover
+   COLOUR yellow #ffd60a ground, black ink, white paper tiles, one red accent
+   TYPE Helvetica / Arial stack, heavy display, regular text
+   LAYOUT laptop: title left, hero right; tabs; 4-col grid. phone: stacked, 2-col grid */
+:root{color-scheme:light;--bg:#ffd60a;--ink:#111;--paper:#fff;--red:#e3120b;--muted:#3a3500}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:clamp(24px,4vw,56px) 24px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:end}
+h1{font-size:clamp(56px,10vw,132px);line-height:.88;letter-spacing:-.045em;margin:0;font-weight:800}
+.sub{font-size:clamp(22px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;font-weight:700;margin:14px 0 18px}
+.lede{max-width:34em;margin:0}
+.meta{margin:18px 0 0;font-size:14px;border-top:2px solid var(--ink);padding-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px}
+.meta dt{font-weight:700}
+.meta dd{margin:0}
+.hero{background:var(--paper);border:2px solid var(--ink);aspect-ratio:16/9;overflow:hidden}
+.hero video{width:100%;height:100%;object-fit:cover;display:block}
+.cap{font-size:13px;margin:6px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:2px solid var(--ink);margin-top:28px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px;padding-block:8px}
+.tab{appearance:none;background:none;border:0;font:inherit;font-weight:700;font-size:18px;padding:8px 14px;color:var(--ink);cursor:pointer;border-radius:999px;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible,.run:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.run{margin-left:auto;appearance:none;font:inherit;font-weight:700;font-size:15px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.run[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+section{padding-block:24px 48px}
+.hint{margin:0 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{position:relative;background:var(--paper);aspect-ratio:1;overflow:hidden;border:2px solid var(--ink);cursor:pointer}
+.tile video,.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .dot{position:absolute;left:8px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:.35;transition:opacity .2s,background .2s}
+.tile.on .dot{background:var(--red);opacity:1}
+.photos{columns:3 280px;column-gap:10px}
+.photos figure{break-inside:avoid;margin:0 0 10px;border:2px solid var(--ink);background:var(--paper)}
+.photos img{width:100%;display:block}
+footer{border-top:2px solid var(--ink);padding-block:24px calc(40px + env(safe-area-inset-bottom,0px));font-size:14px}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h2{font-size:14px;margin:0 0 4px}
+footer p{margin:0}
+a{color:var(--ink)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}footer .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tab{font-size:16px;padding:8px 10px}.run{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.tile .dot{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <div>
+      <h1>Line<br>Breaks</h1>
+      <p class="sub">Dancing Robots,<br>Drawing Machines</p>
+      <p class="lede">A five-day workshop at Aalto University, Finland. Students bought toy robots from thrift stores, opened them up, found the motions inside and rebuilt them as machines that draw.</p>
+      <dl class="meta">
+        <dt>When</dt><dd>12 to 16 October 2026</dd>
+        <dt>Teachers</dt><dd>Samuel Rees, Tarja Nieminen</dd>
+        <dt>Workshop master</dt><dd>Janne Ojala</dd>
+        <dt>Students</dt><dd>Twelve, who made every robot and drawing here</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="hero"><video src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline aria-label="Top-down view of a student kneeling beside a marker-legged robot as it draws a large piece"></video></div>
+      <p class="cap">A robot with marker legs drawing a large sheet, seen from above.</p>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap bar" role="tablist">
+    <button class="tab" role="tab" id="t-robots" aria-controls="robots" aria-selected="true">Robots</button>
+    <button class="tab" role="tab" id="t-drawings" aria-controls="drawings" aria-selected="false">Drawings</button>
+    <button class="tab" role="tab" id="t-makers" aria-controls="makers" aria-selected="false">Machines</button>
+    <button class="run" id="run" aria-pressed="false">Run them all</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="robots" role="tabpanel" aria-labelledby="t-robots">
+    <p class="hint">Hover over a robot, or tap it, to set it going. <b>Run them all</b> starts every one at once.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="drawings" role="tabpanel" aria-labelledby="t-drawings" hidden>
+    <p class="hint">What the robots drew, on single sheets and on long rolls shared between several machines.</p>
+    <div class="photos" id="draw"></div>
+  </section>
+  <section id="makers" role="tabpanel" aria-labelledby="t-makers" hidden>
+    <p class="hint">The machines at rest, opened toys, and the book made from the drawings.</p>
+    <div class="photos" id="mach"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="cols">
+    <div><h2>Line Breaks</h2><p>Aalto University, 12 to 16 October 2026. Teachers Samuel Rees and Tarja Nieminen; workshop master Janne Ojala. Supported by Erasmus.</p></div>
+    <div><h2>Credits</h2><p>The robots and drawings are the students' own work and remain theirs. Photos and video © 2026 Sam.T.Rees; please ask before reusing them.</p></div>
+    <div><h2>Reykjavik Robotics</h2><p>Part of <a href="../">Reykjavik Robotics</a>, supported by Tækniþróunarsjóður (the Technology Development Fund), administered by RANNÍS, the Icelandic Centre for Research.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const loops=[6920,6923,6925,6928,6935,6939,6976,6981,7011,7016,7138,7146,7147,7148,7151,7153,7154,7158,7160,7165,7166,7167,7172,7174,7175,7192,7195,7197,7220,7222,7223,7271,7275,7279,7280,7285,7286,7290,7293,7311,7316,7317,7319];
+const drawings=['6977','7007','7134','7156','7184','7186','7190','7191','7212','7324','7325','7326','7327','7183','7135','7178'];
+const machines=['6978','6991','6995','6998','7009','cf74257f','f3edbbce','7155','be2924e0','fbaef80a','7225','7228','7126','7129','7139','2c2f134a','7342','7343'];
+const grid=document.getElementById('grid');
+grid.innerHTML=loops.map(n=>`<div class="tile" tabindex="0" role="button" aria-label="Robot clip ${n}: play or pause"><video src="loops/${n}.mp4" poster="posters/${n}.jpg" muted loop playsinline preload="none"></video><span class="dot"></span></div>`).join('');
+const ph=(id,list)=>{document.getElementById(id).innerHTML=list.map(p=>`<figure><img src="photos/${p}.jpg" loading="lazy" alt=""></figure>`).join('')};
+ph('draw',drawings);ph('mach',machines);
+const tiles=[...grid.querySelectorAll('.tile')];
+let all=false;
+const play=(t,on)=>{const v=t.querySelector('video');t.classList.toggle('on',on);if(on){v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause()};
+const canHover=matchMedia('(hover:hover)').matches;
+tiles.forEach(t=>{
+  if(canHover){t.addEventListener('mouseenter',()=>{if(!all)play(t,true)});t.addEventListener('mouseleave',()=>{if(!all)play(t,false)})}
+  t.addEventListener('click',()=>{if(all)return;if(canHover)return;play(t,!t.classList.contains('on'))});
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!all)play(t,!t.classList.contains('on'))}});
+});
+const run=document.getElementById('run');
+run.addEventListener('click',()=>{all=!all;run.setAttribute('aria-pressed',all);run.textContent=all?'Stop them all':'Run them all';tiles.forEach(t=>play(t,all));if(all)show('robots')});
+const tabs=[...document.querySelectorAll('.tab')];
+const show=id=>{tabs.forEach(b=>{const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on});run.hidden=id!=='robots'};
+tabs.forEach(b=>b.addEventListener('click',()=>{show(b.getAttribute('aria-controls'));if(location.hash!=='#'+b.getAttribute('aria-controls'))history.replaceState(null,'','#'+b.getAttribute('aria-controls'))}));
+const fromHash=()=>{const h=location.hash.slice(1);if(['robots','drawings','makers'].includes(h))show(h)};
+addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>
