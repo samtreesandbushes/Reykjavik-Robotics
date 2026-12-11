@@ -42,7 +42,7 @@ self-exploring software.
 
 <a href="https://samtreesandbushes.github.io/Reykjavik-Robotics/line-breaks/"><img src="line-breaks/wall.gif" width="60%" alt="Nine drawing machines made from toy robots, all running at once"></a>
 
-A workshop at Aalto University, Finland, 12 to 16 October 2026, taught by Samuel Rees and Tarja Nieminen with workshop master Janne Ojala. Twelve students turned thrift-store toy robots into drawing machines. [See them all running](https://samtreesandbushes.github.io/Reykjavik-Robotics/line-breaks/): hover over a robot to set it going, or run them all at once. Files are in [`line-breaks/`](line-breaks/).
+A workshop at Aalto University, Finland, 12 to 16 October 2026, taught by Samuel Rees and Tarja Nieminen with workshop master Janne Ojala. Eleven students turned thrift-store toy robots into drawing machines. [See them all running](https://samtreesandbushes.github.io/Reykjavik-Robotics/line-breaks/): hover over a robot to set it going, or run them all at once. Files are in [`line-breaks/`](line-breaks/).
 
 ---
 

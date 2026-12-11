@@ -47,6 +47,11 @@ section{padding-block:24px 48px}
 .photos{columns:3 280px;column-gap:10px}
 .photos figure{break-inside:avoid;margin:0 0 10px;border:2px solid var(--ink);background:var(--paper)}
 .photos img{width:100%;display:block}
+.sec{font-size:22px;letter-spacing:-.01em;margin:36px 0 12px}
+.people{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px 48px}
+.people .sec{margin-top:0}
+.names{list-style:none;margin:0 0 28px;padding:0;font-size:clamp(24px,3.4vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+@media(max-width:700px){.people{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:2px solid var(--ink);padding-block:24px calc(40px + env(safe-area-inset-bottom,0px));font-size:14px}
 footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 footer h2{font-size:14px;margin:0 0 4px}
@@ -68,7 +73,7 @@ a{color:var(--ink)}
         <dt>When</dt><dd>12 to 16 October 2026</dd>
         <dt>Teachers</dt><dd>Samuel Rees, Tarja Nieminen</dd>
         <dt>Workshop master</dt><dd>Janne Ojala</dd>
-        <dt>Students</dt><dd>Twelve, who made every robot and drawing here</dd>
+        <dt>Students</dt><dd>Eleven, who made every robot and drawing here</dd>
       </dl>
     </div>
     <div>
@@ -82,7 +87,7 @@ a{color:var(--ink)}
   <div class="wrap bar" role="tablist">
     <button class="tab" role="tab" id="t-robots" aria-controls="robots" aria-selected="true">Robots</button>
     <button class="tab" role="tab" id="t-drawings" aria-controls="drawings" aria-selected="false">Drawings</button>
-    <button class="tab" role="tab" id="t-makers" aria-controls="makers" aria-selected="false">Machines</button>
+    <button class="tab" role="tab" id="t-people" aria-controls="people" aria-selected="false">Participants</button>
     <button class="run" id="run" aria-pressed="false">Run them all</button>
   </div>
 </nav>
@@ -91,14 +96,21 @@ a{color:var(--ink)}
   <section id="robots" role="tabpanel" aria-labelledby="t-robots">
     <p class="hint">Hover over a robot, or tap it, to set it going. <b>Run them all</b> starts every one at once.</p>
     <div class="grid" id="grid"></div>
+    <h2 class="sec">The machines at rest</h2>
+    <div class="photos" id="mach"></div>
   </section>
   <section id="drawings" role="tabpanel" aria-labelledby="t-drawings" hidden>
     <p class="hint">What the robots drew, on single sheets and on long rolls shared between several machines.</p>
     <div class="photos" id="draw"></div>
   </section>
-  <section id="makers" role="tabpanel" aria-labelledby="t-makers" hidden>
-    <p class="hint">The machines at rest, opened toys, and the book made from the drawings.</p>
-    <div class="photos" id="mach"></div>
+  <section id="people" role="tabpanel" aria-labelledby="t-people" hidden>
+    <div class="people">
+      <div><h2 class="sec">Students</h2>
+        <ul class="names"><li>Hubert Wojniak</li><li>Márcia Correia</li><li>Joni Lappalainen</li><li>Alexandra Bellini</li><li>Horia Ștefănescu</li><li>Petro Antonio Luigi</li><li>Zoe Spehr</li><li>Wenxin Chen</li><li>Kata Fodor</li><li>Dominik Szabó</li><li>Dasha Taushan</li></ul></div>
+      <div><h2 class="sec">Teachers</h2><ul class="names"><li>Samuel Rees</li><li>Tarja Nieminen</li></ul>
+        <h2 class="sec">Workshop master</h2><ul class="names"><li>Janne Ojala</li></ul>
+        <p class="hint">Names as printed in the workshop book.</p></div>
+    </div>
   </section>
 </main>
 
@@ -133,7 +145,7 @@ run.addEventListener('click',()=>{all=!all;run.setAttribute('aria-pressed',all);
 const tabs=[...document.querySelectorAll('.tab')];
 const show=id=>{tabs.forEach(b=>{const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on});run.hidden=id!=='robots'};
 tabs.forEach(b=>b.addEventListener('click',()=>{show(b.getAttribute('aria-controls'));if(location.hash!=='#'+b.getAttribute('aria-controls'))history.replaceState(null,'','#'+b.getAttribute('aria-controls'))}));
-const fromHash=()=>{const h=location.hash.slice(1);if(['robots','drawings','makers'].includes(h))show(h)};
+const fromHash=()=>{const h=location.hash.slice(1);if(['robots','drawings','people'].includes(h))show(h)};
 addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
