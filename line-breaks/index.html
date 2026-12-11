@@ -87,6 +87,7 @@ a{color:var(--ink)}
   <div class="wrap bar" role="tablist">
     <button class="tab" role="tab" id="t-robots" aria-controls="robots" aria-selected="true">Robots</button>
     <button class="tab" role="tab" id="t-drawings" aria-controls="drawings" aria-selected="false">Drawings</button>
+    <button class="tab" role="tab" id="t-book" aria-controls="book" aria-selected="false">Book</button>
     <button class="tab" role="tab" id="t-people" aria-controls="people" aria-selected="false">Participants</button>
     <button class="run" id="run" aria-pressed="false">Run them all</button>
   </div>
@@ -102,6 +103,10 @@ a{color:var(--ink)}
   <section id="drawings" role="tabpanel" aria-labelledby="t-drawings" hidden>
     <p class="hint">What the robots drew, on single sheets and on long rolls shared between several machines.</p>
     <div class="photos" id="draw"></div>
+  </section>
+  <section id="book" role="tabpanel" aria-labelledby="t-book" hidden>
+    <p class="hint">The book made from the robots' drawings, with the names of everyone who took part.</p>
+    <div class="photos" id="bookp"></div>
   </section>
   <section id="people" role="tabpanel" aria-labelledby="t-people" hidden>
     <div class="people">
@@ -124,13 +129,14 @@ a{color:var(--ink)}
 
 <script>
 {
-const loops=[6920,6923,6925,6928,6935,6939,6976,6981,7011,7016,7138,7146,7147,7148,7151,7153,7154,7158,7160,7165,7166,7167,7172,7174,7175,7192,7195,7197,7220,7222,7223,7271,7275,7279,7280,7285,7286,7290,7293,7311,7316,7317,7319];
-const drawings=['6977','7007','7134','7156','7184','7186','7190','7191','7212','7324','7325','7326','7327','7183','7135','7178'];
-const machines=['6978','6991','6995','6998','7009','cf74257f','f3edbbce','7155','be2924e0','fbaef80a','7225','7228','7126','7129','7139','2c2f134a','7342','7343'];
+const loops=[6923,6925,6928,6939,6976,6981,7011,7016,7166,7223,7147,7154,7175,7286,7319,7195,7220,7275,7311,7317];
+const drawings=['6977','7007','7134','7156','7184','7186','7190','7191','7212','7324','7325','7326','7327','7183','7178'];
+const machines=['2c2f134a','6978','6991','7009','7126','7225','be2924e0','f3edbbce'];
+const book=['7342','7343','7353'];
 const grid=document.getElementById('grid');
 grid.innerHTML=loops.map(n=>`<div class="tile" tabindex="0" role="button" aria-label="Robot clip ${n}: play or pause"><video src="loops/${n}.mp4" poster="posters/${n}.jpg" muted loop playsinline preload="none"></video><span class="dot"></span></div>`).join('');
 const ph=(id,list)=>{document.getElementById(id).innerHTML=list.map(p=>`<figure><img src="photos/${p}.jpg" loading="lazy" alt=""></figure>`).join('')};
-ph('draw',drawings);ph('mach',machines);
+ph('draw',drawings);ph('mach',machines);ph('bookp',book);
 const tiles=[...grid.querySelectorAll('.tile')];
 let all=false;
 const play=(t,on)=>{const v=t.querySelector('video');t.classList.toggle('on',on);if(on){v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause()};
@@ -145,7 +151,7 @@ run.addEventListener('click',()=>{all=!all;run.setAttribute('aria-pressed',all);
 const tabs=[...document.querySelectorAll('.tab')];
 const show=id=>{tabs.forEach(b=>{const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on});run.hidden=id!=='robots'};
 tabs.forEach(b=>b.addEventListener('click',()=>{show(b.getAttribute('aria-controls'));if(location.hash!=='#'+b.getAttribute('aria-controls'))history.replaceState(null,'','#'+b.getAttribute('aria-controls'))}));
-const fromHash=()=>{const h=location.hash.slice(1);if(['robots','drawings','people'].includes(h))show(h)};
+const fromHash=()=>{const h=location.hash.slice(1);if(['robots','drawings','book','people'].includes(h))show(h)};
 addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
